@@ -42,6 +42,20 @@ cs scan --allow-unsigned
 
 AWS is our full reference implementation showing both scanning and safe remediation. The other plugins are open community starters — PRs for remediation, richer resource coverage, or brand-new providers are welcome.
 
+## Auto-Hosting New Plugins
+
+Every plugin placed under `plugins/<plugin-name>/` with a `manifest.yaml` is automatically built and hosted when merged to `main`:
+
+1. Add your Go plugin (with `go.mod` + `manifest.yaml`) or script plugin (`scan.py`/`scan.sh`/`scan.js` + `manifest.yaml`) under `plugins/`.
+2. Open a pull request. CI verifies every plugin compiles cleanly.
+3. On merge to `main`, `.github/workflows/release-plugins.yml` cross-compiles binaries for Linux, macOS, and Windows, computes SHA-256 checksums, publishes them to GitHub Releases (`plugins-latest`), and updates `registry.json` automatically.
+
+You can also run the exact same pipeline locally:
+
+```bash
+./scripts/build-and-catalog.sh
+```
+
 ## License
 
 Apache-2.0.

@@ -1,0 +1,57 @@
+name: Release & Auto-Host Plugins
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'plugins/**'
+      - 'scripts/build-and-catalog.sh'
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release-plugins:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: stable
+
+      - name: Build plugins and generate registry catalog
+        env:
+          RELEASE_TAG: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'plugins-latest' }}
+        run: |
+          chmod +x scripts/build-and-catalog.sh
+          ./scripts/build-and-catalog.sh
+
+      - name: Publish binaries and checksums to GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'plugins-latest' }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber
+          else
+            gh release create "$TAG" dist/* \
+              --title "CloudSlash Plugins ($TAG)" \
+              --notes "Automated multi-platform builds and SHA-256 checksums for all plugins in \`plugins/\`."
+          fi
+
+      - name: Commit updated registry.json catalog
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add registry.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(registry): update auto-hosted plugin catalog [skip ci]"
+            git push origin main
+          fi

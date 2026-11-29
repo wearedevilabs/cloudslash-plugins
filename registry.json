@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "repository": "wearedevilabs/cloudslash-plugins",
+  "release": "plugins-latest",
+  "generated_at": "2026-11-29T04:29:16Z",
+  "plugins": [
+    {
+      "name": "cloudslash-plugin-aws",
+      "version": "2.0.0",
+      "description": "AWS data-source plugin for CloudSlash — discovers resources and emits canonical CRN graph data",
+      "source": "https://github.com/wearedevilabs/cloudslash-plugins/tree/main/plugins/cloudslash-plugin-aws",
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "filename": "cloudslash-plugin-aws_linux_amd64",
+          "sha256": "7836a81f4abf03d66ce31f3b85d97d0cd4d656d680a9016e76b5aedc16bbd242",
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-aws_linux_amd64"
+        }
+      ]
+    },
+    {
+      "name": "cloudslash-plugin-azure",
+      "version": "2.0.0",
+      "description": "Azure data-source plugin for CloudSlash — discovers resources and emits canonical CRN graph data",
+      "source": "https://github.com/wearedevilabs/cloudslash-plugins/tree/main/plugins/cloudslash-plugin-azure",
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "filename": "cloudslash-plugin-azure_linux_amd64",
+          "sha256": "1533009d5197350bb8cae592abca362d3a6271a5e36c5bd99899e7ee9437aef3",
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-azure_linux_amd64"
+        }
+      ]
+    },
+    {
+      "name": "cloudslash-plugin-gcp",
+      "version": "2.0.0",
+      "description": "GCP data-source plugin for CloudSlash — discovers resources and emits canonical CRN graph data",
+      "source": "https://github.com/wearedevilabs/cloudslash-plugins/tree/main/plugins/cloudslash-plugin-gcp",
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "filename": "cloudslash-plugin-gcp_linux_amd64",
+          "sha256": "df5c214022590fd79b7fe8da592f6a307359b05f3b6b3dc23f099aef36c82e01",
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-gcp_linux_amd64"
+        }
+      ]
+    },
+    {
+      "name": "cloudslash-plugin-k8s",
+      "version": "2.0.0",
+      "description": "Kubernetes data-source plugin for CloudSlash — discovers resources and emits canonical CRN graph data",
+      "source": "https://github.com/wearedevilabs/cloudslash-plugins/tree/main/plugins/cloudslash-plugin-k8s",
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "filename": "cloudslash-plugin-k8s_linux_amd64",
+          "sha256": "ab4e61c546ed0dfe3b5fa02a29066e49183100654f3cad08e98f290d998b5861",
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-k8s_linux_amd64"
+        }
+      ]
+    },
+    {
+      "name": "cloudslash-plugin-Linode",
+      "version": "1.0.0",
+      "description": "Linode / Akamai Cloud read-only instances, volumes, and NodeBalancer scanner",
+      "source": "https://github.com/wearedevilabs/cloudslash-plugins/tree/main/plugins/cloudslash-plugin-Linode",
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "filename": "cloudslash-plugin-Linode_linux_amd64",
+          "sha256": "3b3f77c9449d5b1f20faaabd886cc20add9d167e4f03d5538a0b966159d7f2a3",
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-Linode_linux_amd64"
+        }
+      ]
+    },
+    {
+      "name": "cloudslash-plugin-postgres",
+      "version": "1.0.0",
+      "description": "High-performance PostgreSQL database bloat, unused index, and idle pool optimizer with S.A.U. reversibility",
+      "source": "https://github.com/wearedevilabs/cloudslash-plugins/tree/main/plugins/cloudslash-plugin-postgres",
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "filename": "cloudslash-plugin-postgres_linux_amd64",
+          "sha256": "4f141e2d4becd66e55a917fa3e2bad12c4595d90831d520717c4aca87469363f",
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-postgres_linux_amd64"
+        }
+      ]
+    }
+  ]
+}
