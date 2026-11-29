@@ -2,8 +2,51 @@
   "schema_version": 1,
   "repository": "wearedevilabs/cloudslash-plugins",
   "release": "plugins-latest",
-  "generated_at": "2026-11-29T04:29:16Z",
+  "generated_at": "2026-11-29T04:53:34Z",
   "plugins": [
+    {
+      "name": "cloudslash-plugin-Linode",
+      "version": "1.0.0",
+      "description": "Linode / Akamai Cloud read-only instances, volumes, and NodeBalancer scanner",
+      "source": "https://github.com/wearedevilabs/cloudslash-plugins/tree/main/plugins/cloudslash-plugin-Linode",
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "filename": "cloudslash-plugin-Linode_linux_amd64",
+          "sha256": "d4c47eafb8b0530a1f395c3ef146807e2ca746f40dd1ecb75f651c80282d2ab4",
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-Linode_linux_amd64"
+        },
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "filename": "cloudslash-plugin-Linode_linux_arm64",
+          "sha256": "884192f4bcc8cda485ae894d29c0ca45df41e85f1e520df548f937867d6ec0aa",
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-Linode_linux_arm64"
+        },
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "filename": "cloudslash-plugin-Linode_darwin_amd64",
+          "sha256": "ecf2826d792cc1ca582df59cb69b033f09f1fc50029487422d2417723f127966",
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-Linode_darwin_amd64"
+        },
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "filename": "cloudslash-plugin-Linode_darwin_arm64",
+          "sha256": "ef1658218972b1bae6c9ac1001f844bc5ac7acbb7faaa2c4aa26886ba70024db",
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-Linode_darwin_arm64"
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "filename": "cloudslash-plugin-Linode_windows_amd64.exe",
+          "sha256": "a6c3d47a9afeef08f8d61a3177aaf56d4651c303f85a4dfc8a9e2a2eb4c3631f",
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-Linode_windows_amd64.exe"
+        }
+      ]
+    },
     {
       "name": "cloudslash-plugin-aws",
       "version": "2.0.0",
@@ -14,8 +57,36 @@
           "os": "linux",
           "arch": "amd64",
           "filename": "cloudslash-plugin-aws_linux_amd64",
-          "sha256": "7836a81f4abf03d66ce31f3b85d97d0cd4d656d680a9016e76b5aedc16bbd242",
+          "sha256": "2e5299290ddad6b1b98f4d76bfb3c0503bdde8583c7ce707e3914827ca42c7f1",
           "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-aws_linux_amd64"
+        },
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "filename": "cloudslash-plugin-aws_linux_arm64",
+          "sha256": "b13c120852b862421a07caa655c145e3c83a07f29bce860a18bebbd1700fe478",
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-aws_linux_arm64"
+        },
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "filename": "cloudslash-plugin-aws_darwin_amd64",
+          "sha256": "c77db6d7c3884297e5918215bb336e3b781dd9bcf3264c50d36cb0fcce061a5f",
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-aws_darwin_amd64"
+        },
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "filename": "cloudslash-plugin-aws_darwin_arm64",
+          "sha256": "91525612fdff136f2e275f6f83bddb403095e379cb7c0d63d885ee7cdb64e66a",
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-aws_darwin_arm64"
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "filename": "cloudslash-plugin-aws_windows_amd64.exe",
+          "sha256": "895b7be3bfa59600687faa174e6cde40016c787a961ab59abaf0f96a163a9777",
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-aws_windows_amd64.exe"
         }
       ]
     },
@@ -29,8 +100,36 @@
           "os": "linux",
           "arch": "amd64",
           "filename": "cloudslash-plugin-azure_linux_amd64",
-          "sha256": "1533009d5197350bb8cae592abca362d3a6271a5e36c5bd99899e7ee9437aef3",
+          "sha256": "b1ccdaae1ed491c3923de2c858ca0068e5f2f2420837e0103c0d0a4f522cd8b6",
           "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-azure_linux_amd64"
+        },
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "filename": "cloudslash-plugin-azure_linux_arm64",
+          "sha256": "3ffb430b8531b5a6024a7e5a5baa849e0108782da75dd3afc947222f5aa1db2a",
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-azure_linux_arm64"
+        },
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "filename": "cloudslash-plugin-azure_darwin_amd64",
+          "sha256": "16af24e66c8494170602f7d465bbb92bcedb1f928569a481ef0bf8d08b11fca2",
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-azure_darwin_amd64"
+        },
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "filename": "cloudslash-plugin-azure_darwin_arm64",
+          "sha256": "2ff1d974e41c97f338f5ca0994ca57c04d03123883c86605339f2829c5526f85",
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-azure_darwin_arm64"
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "filename": "cloudslash-plugin-azure_windows_amd64.exe",
+          "sha256": "e47b117fb099089b2a0c1e0b2d54541d38079aeb6708de83c5d0851cf7c9e096",
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-azure_windows_amd64.exe"
         }
       ]
     },
@@ -44,8 +143,36 @@
           "os": "linux",
           "arch": "amd64",
           "filename": "cloudslash-plugin-gcp_linux_amd64",
-          "sha256": "df5c214022590fd79b7fe8da592f6a307359b05f3b6b3dc23f099aef36c82e01",
+          "sha256": "e9980758e50bce46f6d7ff4583a7d6c20dadf2e0e4c89b977b43be0e675421a4",
           "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-gcp_linux_amd64"
+        },
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "filename": "cloudslash-plugin-gcp_linux_arm64",
+          "sha256": "d1121ed5654cdc8d621e553c2a83e1b4bbe5fb428713144078a4384b587c67e6",
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-gcp_linux_arm64"
+        },
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "filename": "cloudslash-plugin-gcp_darwin_amd64",
+          "sha256": "f1d954c9d740b02ce93b0c03aabc472979de7c051617e9160a0e425ebbea6e46",
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-gcp_darwin_amd64"
+        },
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "filename": "cloudslash-plugin-gcp_darwin_arm64",
+          "sha256": "0a308e8feaae22a8a3004f14a75ddc08081163f082cfc7aa5ee191c498f568f8",
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-gcp_darwin_arm64"
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "filename": "cloudslash-plugin-gcp_windows_amd64.exe",
+          "sha256": "77f6043bf6136290e971ba86ce69871df23859999baf7f3f9410e42095e6ec94",
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-gcp_windows_amd64.exe"
         }
       ]
     },
@@ -59,23 +186,36 @@
           "os": "linux",
           "arch": "amd64",
           "filename": "cloudslash-plugin-k8s_linux_amd64",
-          "sha256": "ab4e61c546ed0dfe3b5fa02a29066e49183100654f3cad08e98f290d998b5861",
+          "sha256": "a0bf0f90fdaf9c7de7c0377f1fc20927a09eaa6d474c4d3fb67b6f7c165f9159",
           "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-k8s_linux_amd64"
-        }
-      ]
-    },
-    {
-      "name": "cloudslash-plugin-Linode",
-      "version": "1.0.0",
-      "description": "Linode / Akamai Cloud read-only instances, volumes, and NodeBalancer scanner",
-      "source": "https://github.com/wearedevilabs/cloudslash-plugins/tree/main/plugins/cloudslash-plugin-Linode",
-      "artifacts": [
+        },
         {
           "os": "linux",
+          "arch": "arm64",
+          "filename": "cloudslash-plugin-k8s_linux_arm64",
+          "sha256": "45160ca4f2edad75c9b29aac71533419b1faf2045a5253d552136e12a8a65836",
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-k8s_linux_arm64"
+        },
+        {
+          "os": "darwin",
           "arch": "amd64",
-          "filename": "cloudslash-plugin-Linode_linux_amd64",
-          "sha256": "3b3f77c9449d5b1f20faaabd886cc20add9d167e4f03d5538a0b966159d7f2a3",
-          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-Linode_linux_amd64"
+          "filename": "cloudslash-plugin-k8s_darwin_amd64",
+          "sha256": "5f50a4e752dec3a708191e4fb46b9e4e928ec82b638e3d90ebd537ea989c9666",
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-k8s_darwin_amd64"
+        },
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "filename": "cloudslash-plugin-k8s_darwin_arm64",
+          "sha256": "6d9671c071015ff1d5a7009f84586a7dee44cd634ec3311140a2a48e30779121",
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-k8s_darwin_arm64"
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "filename": "cloudslash-plugin-k8s_windows_amd64.exe",
+          "sha256": "c9097d36df13a4864ee40d097fb45415c07898ea1a30703ca8c3806a714c03c1",
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-k8s_windows_amd64.exe"
         }
       ]
     },
@@ -89,8 +229,36 @@
           "os": "linux",
           "arch": "amd64",
           "filename": "cloudslash-plugin-postgres_linux_amd64",
-          "sha256": "4f141e2d4becd66e55a917fa3e2bad12c4595d90831d520717c4aca87469363f",
+          "sha256": "f1b48862dd696a47d16af50df340d564ab24bfec51d93b09e900006d555dd5d2",
           "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-postgres_linux_amd64"
+        },
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "filename": "cloudslash-plugin-postgres_linux_arm64",
+          "sha256": "ecb464fa5be4f87d472a70566568b134b2c8da527f3d7799b55ec738f5e4dd04",
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-postgres_linux_arm64"
+        },
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "filename": "cloudslash-plugin-postgres_darwin_amd64",
+          "sha256": "01f9591e239440eb14549040b81245dc1ca57b2532f651bbd6843f4af14b1f00",
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-postgres_darwin_amd64"
+        },
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "filename": "cloudslash-plugin-postgres_darwin_arm64",
+          "sha256": "a3aa7806d3ec5c66d7cd9621a16b5aa7dafc52d94785ff4460dd01f4ef684037",
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-postgres_darwin_arm64"
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "filename": "cloudslash-plugin-postgres_windows_amd64.exe",
+          "sha256": "19643488e0bbe8c441e739342d674d652a7a4c73da43aff0d2ece60de32c2961",
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-postgres_windows_amd64.exe"
         }
       ]
     }
