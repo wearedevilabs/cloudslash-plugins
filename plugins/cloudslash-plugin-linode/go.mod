@@ -1,4 +1,4 @@
-module github.com/DrSkyle/cloudslash-plugin-Linode
+module github.com/DrSkyle/cloudslash-plugin-linode
 
 go 1.26.3
 

@@ -37,7 +37,7 @@ cs scan --allow-unsigned
 | [`plugins/cloudslash-plugin-azure`](plugins/cloudslash-plugin-azure) | Community starter | Read-only discovery |
 | [`plugins/cloudslash-plugin-gcp`](plugins/cloudslash-plugin-gcp) | Community starter | Read-only discovery |
 | [`plugins/cloudslash-plugin-k8s`](plugins/cloudslash-plugin-k8s) | Community starter | Read-only discovery |
-| [`plugins/cloudslash-plugin-Linode`](plugins/cloudslash-plugin-Linode) | Community starter | Read-only discovery |
+| [`plugins/cloudslash-plugin-linode`](plugins/cloudslash-plugin-linode) | Community starter | Read-only discovery |
 | [`plugins/cloudslash-plugin-postgres`](plugins/cloudslash-plugin-postgres) | Scaffold | Template ready to implement |
 
 AWS is our full reference implementation showing both scanning and safe remediation. The other plugins are open community starters — PRs for remediation, richer resource coverage, or brand-new providers are welcome.
@@ -56,6 +56,10 @@ You can also run the exact same pipeline locally:
 ./scripts/build-and-catalog.sh
 ```
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to author a script or Go plugin, test it locally, and submit a pull request. AI coding agents should read [AGENTS.md](AGENTS.md). Participation is governed by our [Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## License
 
-Apache-2.0.
+Licensed under the [Apache License, Version 2.0](LICENSE) (see [NOTICE](NOTICE)). Note that [CloudSlash Core](https://github.com/wearedevilabs/CloudSlash-Core) remains licensed separately under AGPL-3.0.
