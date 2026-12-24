@@ -1,0 +1,25 @@
+name: "cloudslash-plugin-idle-gpus"
+version: "0.1.0"
+description: "Queries nvidia-smi to flag low-utilization GPUs on a host"
+author: "CloudSlash Contributors"
+license: "Apache-2.0"
+provider: "gpu"
+capabilities:
+  - "discovery"
+settings:
+  - key: "min_util_pct"
+    description: "Flag GPUs with utilization strictly below this percentage (default: 10)"
+    env: "CLOUDSLASH_MIN_UTIL_PCT"
+    required: false
+  - key: "gpu_hourly_cost"
+    description: "Optional hourly USD cost per GPU (default: 0, meaning unknown/not reported)"
+    env: "CLOUDSLASH_GPU_HOURLY_COST"
+    required: false
+  - key: "host"
+    description: "Optional host identifier (default: machine hostname)"
+    env: "CLOUDSLASH_HOST"
+    required: false
+  - key: "fixture_path"
+    description: "Optional path to a local JSON fixture for offline testing without nvidia-smi"
+    env: "CLOUDSLASH_FIXTURE_PATH"
+    required: false

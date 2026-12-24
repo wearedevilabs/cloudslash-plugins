@@ -1,0 +1,29 @@
+name: "cloudslash-plugin-saas-seats-csv"
+version: "0.1.0"
+description: "Imports a SaaS seat/licensing CSV and flags inactive seats with their monthly license cost"
+author: "CloudSlash Contributors"
+license: "Apache-2.0"
+provider: "saas"
+capabilities:
+  - "discovery"
+settings:
+  - key: "csv_path"
+    description: "Path to the SaaS seats/licensing CSV file"
+    env: "CLOUDSLASH_CSV_PATH"
+    required: true
+  - key: "inactive_days"
+    description: "Flag seats inactive for at least this many days (default: 30)"
+    env: "CLOUDSLASH_INACTIVE_DAYS"
+    required: false
+  - key: "account"
+    description: "Optional account/org label in output JSON (default: csv-import)"
+    env: "CLOUDSLASH_ACCOUNT"
+    required: false
+  - key: "as_of"
+    description: "Optional reference ISO date YYYY-MM-DD for deterministic evaluation"
+    env: "CLOUDSLASH_AS_OF"
+    required: false
+  - key: "fixture_path"
+    description: "Alias for CLOUDSLASH_CSV_PATH used by offline CI tests"
+    env: "CLOUDSLASH_FIXTURE_PATH"
+    required: false

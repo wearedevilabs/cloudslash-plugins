@@ -1,0 +1,29 @@
+name: "cloudslash-plugin-anthropic-usage"
+version: "0.1.0"
+description: "Scans Anthropic organization cost report API and emits spend per workspace and model"
+author: "CloudSlash Contributors"
+license: "Apache-2.0"
+provider: "anthropic"
+capabilities:
+  - "discovery"
+settings:
+  - key: "anthropic_admin_key"
+    description: "Anthropic Admin API key (sk-ant-admin...) with read access to cost reports"
+    env: "CLOUDSLASH_ANTHROPIC_ADMIN_KEY"
+    required: true
+  - key: "anthropic_org_id"
+    description: "Optional label for the Anthropic organization account ID"
+    env: "CLOUDSLASH_ANTHROPIC_ORG_ID"
+    required: false
+  - key: "lookback_days"
+    description: "Number of days to query from the cost report API (default: 30)"
+    env: "CLOUDSLASH_LOOKBACK_DAYS"
+    required: false
+  - key: "anthropic_base_url"
+    description: "Optional API base URL override (default: https://api.anthropic.com)"
+    env: "CLOUDSLASH_ANTHROPIC_BASE_URL"
+    required: false
+  - key: "fixture_path"
+    description: "Optional path to a local JSON fixture for offline testing"
+    env: "CLOUDSLASH_FIXTURE_PATH"
+    required: false

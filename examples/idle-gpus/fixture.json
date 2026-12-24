@@ -1,0 +1,39 @@
+{
+  "_fixture_note": "Synthetic test fixture for offline CI and demos. Contains no real hostnames or GPU UUIDs.",
+  "host": "gpu-node-example-01",
+  "gpus": [
+    {
+      "index": 0,
+      "uuid": "GPU-00000000-0000-0000-0000-000000000001",
+      "name": "NVIDIA A100-SXM4-80GB",
+      "utilization_gpu_pct": 0,
+      "utilization_memory_pct": 0,
+      "memory_used_mib": 12,
+      "memory_total_mib": 81920,
+      "power_draw_w": 54.2,
+      "temperature_c": 31
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-00000000-0000-0000-0000-000000000002",
+      "name": "NVIDIA A100-SXM4-80GB",
+      "utilization_gpu_pct": 3.5,
+      "utilization_memory_pct": 1.2,
+      "memory_used_mib": 4096,
+      "memory_total_mib": 81920,
+      "power_draw_w": 72.8,
+      "temperature_c": 36
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-00000000-0000-0000-0000-000000000003",
+      "name": "NVIDIA A100-SXM4-80GB",
+      "utilization_gpu_pct": 87.0,
+      "utilization_memory_pct": 79.4,
+      "memory_used_mib": 65536,
+      "memory_total_mib": 81920,
+      "power_draw_w": 362.5,
+      "temperature_c": 68
+    }
+  ]
+}

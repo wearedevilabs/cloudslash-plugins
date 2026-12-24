@@ -7,5 +7,6 @@ plugins/*/cloudslash-plugin-*
 !plugins/*/*.json
 !plugins/*/*.sh
 runtime/script/cloudslash-plugin-script
+scripts/sign/sign
 *.exe
 .DS_Store

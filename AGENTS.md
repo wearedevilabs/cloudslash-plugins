@@ -89,6 +89,7 @@ Use `github.com/DrSkyle/cloudslash-plugin-sdk v1.0.0` and `github.com/hashicorp/
 ## Validation & CI
 
 - **Go plugins:** `cd plugins/cloudslash-plugin-<name> && go build ./... && go test ./...` (matches `.github/workflows/ci.yml` which builds every directory under `plugins/*/`).
-- **Script plugins:** run the script with mock/test env vars and confirm valid JSON matching the schema above (`| jq .`).
-- **Core CLI validation:** Run `cs plugin verify` in the plugin directory (checks manifest schema, binary existence/checksum, and required fields — note that Core CLI exposes `cs plugin verify`, not `cs plugin validate`). Test end-to-end loading with `cs plugin dev` or `cs scan --allow-unsigned`.
-- **Whitespace / catalog:** Run `git diff --check`. Do not hand-edit `registry.json` SHA-256 hashes; `.github/workflows/release-plugins.yml` cross-compiles artifacts, publishes `plugins-latest`, and regenerates `registry.json` on merge to `main`.
+- **Script plugins & examples:** Run `./scripts/test-examples.sh` to validate all script-plugin examples (`stale-files`, `openai-usage`, `anthropic-usage`, `github-actions`, `saas-seats-csv`, `idle-gpus`) offline against synthetic fixtures. New examples must use Python stdlib only, support offline fixture mode (`CLOUDSLASH_FIXTURE_PATH` or `CLOUDSLASH_CSV_PATH`), and never fabricate costs (`cost_monthly: 0` when unknown).
+- **Manifest signing:** `cd scripts/sign && go build ./... && go test ./...`. Matches Core's `manifestCanonical` Ed25519 format; see [SIGNING.md](SIGNING.md).
+- **Core CLI validation:** Run `cs plugin verify` in the plugin directory (checks manifest schema, binary existence/checksum, and required fields). CI also runs `cs plugin validate` when `cs` is installed on the runner (Core PR adds `cs plugin validate`). Test end-to-end loading with `cs plugin dev` or `cs scan --allow-unsigned`.
+- **Whitespace / catalog:** Run `git diff --check`. Do not hand-edit `registry.json` SHA-256 hashes; `.github/workflows/release-plugins.yml` cross-compiles artifacts, publishes `plugins-latest`, signs manifests (when `PLUGIN_SIGNING_KEY` is configured), and regenerates `registry.json` on merge to `main`.
