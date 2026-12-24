@@ -59,10 +59,9 @@ representing the project at an official event.
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the community leaders responsible for organizing the project via
-GitHub Security Advisories or by contacting the maintainers of
-`wearedevilabs/cloudslash-plugins`. All complaints will be reviewed and
-investigated promptly and fairly.
+reported to the community leaders responsible for enforcement at
+**support@devilabs.dev**. All complaints will be reviewed and investigated
+promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the
 project and its community members.
