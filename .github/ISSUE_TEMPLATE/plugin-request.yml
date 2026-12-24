@@ -1,0 +1,46 @@
+name: Plugin Request
+description: Request a new cloud, SaaS, database, or platform plugin.
+title: "Plugin request: "
+labels: ["plugin-wanted"]
+body:
+  - type: input
+    id: provider
+    attributes:
+      label: Provider / platform name
+      placeholder: e.g., DigitalOcean, Cloudflare, Datadog
+    validations:
+      required: true
+  - type: textarea
+    id: resources
+    attributes:
+      label: Read-only resources to discover
+      description: Which idle, unused, or overprovisioned resources should the plugin report?
+      placeholder: |
+        - Compute instances / droplets
+        - Unattached volumes / disks
+        - Unused IPs / load balancers
+    validations:
+      required: true
+  - type: textarea
+    id: auth
+    attributes:
+      label: Authentication & environment variables
+      description: API token env vars and least-privilege read-only scopes required.
+      placeholder: |
+        - PROVIDER_TOKEN (read-only scope)
+        - PROVIDER_ACCOUNT_ID (stable account namespace)
+    validations:
+      required: true
+  - type: textarea
+    id: docs
+    attributes:
+      label: API documentation links
+      description: Links to official list/pagination/auth API docs.
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Implementation preference
+      options:
+        - label: Script plugin (Python / Bash / Node.js) is fine to start
+        - label: Go plugin (cloudslash-plugin-sdk v1.0.0) preferred
+        - label: I'd like to build and contribute this plugin

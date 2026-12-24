@@ -48,7 +48,7 @@ func NewClient(ctx context.Context, region, profile string, verbose bool, logger
 	}
 
 	// App signature.
-	const signature = "CS-v1-7f8a9d-AGPL"
+	const signature = "CS-v1-7f8a9d-APACHE"
 
 	cfg, err := config.LoadDefaultConfig(ctx, opts...)
 	if err != nil {

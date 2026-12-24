@@ -5,45 +5,45 @@
   "generated_at": "2026-11-29T04:53:34Z",
   "plugins": [
     {
-      "name": "cloudslash-plugin-Linode",
+      "name": "cloudslash-plugin-linode",
       "version": "1.0.0",
       "description": "Linode / Akamai Cloud read-only instances, volumes, and NodeBalancer scanner",
-      "source": "https://github.com/wearedevilabs/cloudslash-plugins/tree/main/plugins/cloudslash-plugin-Linode",
+      "source": "https://github.com/wearedevilabs/cloudslash-plugins/tree/main/plugins/cloudslash-plugin-linode",
       "artifacts": [
         {
           "os": "linux",
           "arch": "amd64",
-          "filename": "cloudslash-plugin-Linode_linux_amd64",
+          "filename": "cloudslash-plugin-linode_linux_amd64",
           "sha256": "d4c47eafb8b0530a1f395c3ef146807e2ca746f40dd1ecb75f651c80282d2ab4",
-          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-Linode_linux_amd64"
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-linode_linux_amd64"
         },
         {
           "os": "linux",
           "arch": "arm64",
-          "filename": "cloudslash-plugin-Linode_linux_arm64",
+          "filename": "cloudslash-plugin-linode_linux_arm64",
           "sha256": "884192f4bcc8cda485ae894d29c0ca45df41e85f1e520df548f937867d6ec0aa",
-          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-Linode_linux_arm64"
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-linode_linux_arm64"
         },
         {
           "os": "darwin",
           "arch": "amd64",
-          "filename": "cloudslash-plugin-Linode_darwin_amd64",
+          "filename": "cloudslash-plugin-linode_darwin_amd64",
           "sha256": "ecf2826d792cc1ca582df59cb69b033f09f1fc50029487422d2417723f127966",
-          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-Linode_darwin_amd64"
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-linode_darwin_amd64"
         },
         {
           "os": "darwin",
           "arch": "arm64",
-          "filename": "cloudslash-plugin-Linode_darwin_arm64",
+          "filename": "cloudslash-plugin-linode_darwin_arm64",
           "sha256": "ef1658218972b1bae6c9ac1001f844bc5ac7acbb7faaa2c4aa26886ba70024db",
-          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-Linode_darwin_arm64"
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-linode_darwin_arm64"
         },
         {
           "os": "windows",
           "arch": "amd64",
-          "filename": "cloudslash-plugin-Linode_windows_amd64.exe",
+          "filename": "cloudslash-plugin-linode_windows_amd64.exe",
           "sha256": "a6c3d47a9afeef08f8d61a3177aaf56d4651c303f85a4dfc8a9e2a2eb4c3631f",
-          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-Linode_windows_amd64.exe"
+          "url": "https://github.com/wearedevilabs/cloudslash-plugins/releases/download/plugins-latest/cloudslash-plugin-linode_windows_amd64.exe"
         }
       ]
     },
