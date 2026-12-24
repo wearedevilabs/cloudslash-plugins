@@ -1,0 +1,25 @@
+name: "cloudslash-plugin-github-actions"
+version: "0.1.0"
+description: "Scans GitHub Actions billing minutes and offline/stale self-hosted runners for an organization"
+author: "CloudSlash Contributors"
+license: "Apache-2.0"
+provider: "github"
+capabilities:
+  - "discovery"
+settings:
+  - key: "github_token"
+    description: "GitHub token with read:org / manage_billing:actions or admin:org read scope"
+    env: "CLOUDSLASH_GITHUB_TOKEN"
+    required: true
+  - key: "github_org"
+    description: "GitHub organization login to inspect"
+    env: "CLOUDSLASH_GITHUB_ORG"
+    required: true
+  - key: "github_api_url"
+    description: "Optional GitHub API base URL (default: https://api.github.com)"
+    env: "CLOUDSLASH_GITHUB_API_URL"
+    required: false
+  - key: "fixture_path"
+    description: "Optional path to a local JSON fixture for offline testing"
+    env: "CLOUDSLASH_FIXTURE_PATH"
+    required: false

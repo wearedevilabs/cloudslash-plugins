@@ -29,6 +29,25 @@ cs plugin dev
 cs scan --allow-unsigned
 ```
 
+## What Can Be a Plugin?
+
+Anything that can emit a JSON object on `stdout` (`provider`, `account`, `resources[]`) can be a CloudSlash plugin — not just cloud APIs. Every example below is read-only, uses zero third-party dependencies, and ships with offline fixtures validated by `./scripts/test-examples.sh`:
+
+| Example | What it scans | Waste / cost surfaced |
+| :--- | :--- | :--- |
+| [`examples/stale-files`](examples/stale-files) | Local filesystem (`CLOUDSLASH_ROOT`) | Large files untouched for 90+ days |
+| [`examples/openai-usage`](examples/openai-usage) | OpenAI Organization Costs API (`CLOUDSLASH_OPENAI_ADMIN_KEY`) | Monthly USD spend per project and line item |
+| [`examples/anthropic-usage`](examples/anthropic-usage) | Anthropic Cost Report Admin API (`CLOUDSLASH_ANTHROPIC_ADMIN_KEY`) | Monthly USD spend per workspace and model |
+| [`examples/github-actions`](examples/github-actions) | GitHub Actions billing & runners (`CLOUDSLASH_GITHUB_TOKEN`, `CLOUDSLASH_GITHUB_ORG`) | Minute breakdown plus offline/idle self-hosted runners |
+| [`examples/saas-seats-csv`](examples/saas-seats-csv) | Generic SaaS seat export CSV (`CLOUDSLASH_CSV_PATH`) | Inactive or never-used seats with exact monthly license cost |
+| [`examples/idle-gpus`](examples/idle-gpus) | Local NVIDIA GPUs via `nvidia-smi` (`CLOUDSLASH_MIN_UTIL_PCT`) | Low-utilization GPUs (with optional `CLOUDSLASH_GPU_HOURLY_COST`) |
+
+Try any example offline without credentials:
+
+```bash
+./scripts/test-examples.sh
+```
+
 ## Included Plugins
 
 | Plugin | Status | Capabilities |
@@ -42,13 +61,15 @@ cs scan --allow-unsigned
 
 AWS is our full reference implementation showing both scanning and safe remediation. The other plugins are open community starters — PRs for remediation, richer resource coverage, or brand-new providers are welcome.
 
-## Auto-Hosting New Plugins
+## Auto-Hosting & Signing New Plugins
 
 Every plugin placed under `plugins/<plugin-name>/` with a `manifest.yaml` is automatically built and hosted when merged to `main`:
 
 1. Add your Go plugin (with `go.mod` + `manifest.yaml`) or script plugin (`scan.py`/`scan.sh`/`scan.js` + `manifest.yaml`) under `plugins/`.
-2. Open a pull request. CI verifies every plugin compiles cleanly.
-3. On merge to `main`, `.github/workflows/release-plugins.yml` cross-compiles binaries for Linux, macOS, and Windows, computes SHA-256 checksums, publishes them to GitHub Releases (`plugins-latest`), and updates `registry.json` automatically.
+2. Open a pull request. CI verifies every plugin compiles cleanly, tests `scripts/sign`, and runs `./scripts/test-examples.sh`.
+3. On merge to `main`, `.github/workflows/release-plugins.yml` cross-compiles binaries for Linux, macOS, and Windows, computes SHA-256 checksums, signs manifests with Ed25519 (when `PLUGIN_SIGNING_KEY` is configured) plus keyless Sigstore Cosign bundles, publishes them to GitHub Releases (`plugins-latest`), and updates `registry.json` automatically.
+
+See [SIGNING.md](SIGNING.md) for Ed25519 key setup, signature verification, and Cosign provenance details.
 
 You can also run the exact same pipeline locally:
 

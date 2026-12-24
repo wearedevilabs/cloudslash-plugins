@@ -1,0 +1,51 @@
+{
+  "_fixture_note": "Synthetic test fixture for offline CI and demos. Contains no real GitHub organization, billing, or runner identifiers.",
+  "organization": "example-org",
+  "billing": {
+    "total_minutes_used": 6420,
+    "total_paid_minutes_used": 3420,
+    "included_minutes": 3000,
+    "minutes_used_breakdown": {
+      "UBUNTU": 5100,
+      "MACOS": 920,
+      "WINDOWS": 400
+    }
+  },
+  "runners": [
+    {
+      "id": 1001,
+      "name": "ci-linux-ephemeral-01",
+      "os": "Linux",
+      "status": "offline",
+      "busy": false,
+      "labels": [
+        {"name": "self-hosted"},
+        {"name": "linux"},
+        {"name": "x64"}
+      ]
+    },
+    {
+      "id": 1002,
+      "name": "ci-macos-builder-02",
+      "os": "macOS",
+      "status": "online",
+      "busy": false,
+      "labels": [
+        {"name": "self-hosted"},
+        {"name": "macOS"},
+        {"name": "ARM64"}
+      ]
+    },
+    {
+      "id": 1003,
+      "name": "ci-linux-active-03",
+      "os": "Linux",
+      "status": "online",
+      "busy": true,
+      "labels": [
+        {"name": "self-hosted"},
+        {"name": "linux"}
+      ]
+    }
+  ]
+}

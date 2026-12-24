@@ -92,6 +92,14 @@ cd plugins/cloudslash-plugin-<name>
 go build ./...
 go test ./...
 
+# Test the manifest signing tool
+cd scripts/sign
+go build ./...
+go test ./...
+
+# Validate all example script plugins offline
+./scripts/test-examples.sh
+
 # Validate formatting and whitespace
 git diff --check
 
@@ -99,7 +107,7 @@ git diff --check
 ./scripts/build-and-catalog.sh
 ```
 
-If you have CloudSlash Core installed, you can also test loading and verification with `cs plugin dev`, `cs plugin verify`, and `cs scan --allow-unsigned`.
+If you have CloudSlash Core installed, you can also test loading and verification with `cs plugin dev`, `cs plugin verify` (and `cs plugin validate` once released in Core), and `cs scan --allow-unsigned`. See [SIGNING.md](SIGNING.md) for how official releases are signed so users can run plugins without `--allow-unsigned`.
 
 ## Opening a Pull Request
 
