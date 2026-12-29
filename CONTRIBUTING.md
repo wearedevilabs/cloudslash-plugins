@@ -64,7 +64,7 @@ See [`plugins/cloudslash-plugin-aws`](plugins/cloudslash-plugin-aws) for the ful
    ```
 
 2. Place the plugin under `plugins/cloudslash-plugin-<name>/` (lowercase) with:
-   - `go.mod` depending on `github.com/DrSkyle/cloudslash-plugin-sdk v1.0.0` and `github.com/hashicorp/go-plugin`
+   - `go.mod` depending on `github.com/wearedevilabs/cloudslash-plugin-sdk v1.0.0` and `github.com/hashicorp/go-plugin`
    - `manifest.yaml` with `name`, `version`, `description`, `provider`, `license: "Apache-2.0"`, `entrypoint`, and `capabilities`
    - `main.go` serving `shared.Handshake` and `shared.ProviderPlugin` over gRPC
    - Unit tests (`*_test.go`) covering pagination, error handling, and identity construction without calling live APIs

@@ -75,7 +75,7 @@ Script plugins are strictly read-only (`ApplyQuarantine` always errors, `CheckRe
 
 ## Go Plugin SDK Contract
 
-Use `github.com/DrSkyle/cloudslash-plugin-sdk v1.0.0` and `github.com/hashicorp/go-plugin`. See `plugins/cloudslash-plugin-linode/` for a minimal read-only starter and `plugins/cloudslash-plugin-aws/` for the full reference implementation.
+Use `github.com/wearedevilabs/cloudslash-plugin-sdk v1.0.0` and `github.com/hashicorp/go-plugin`. See `plugins/cloudslash-plugin-linode/` for a minimal read-only starter and `plugins/cloudslash-plugin-aws/` for the full reference implementation.
 
 - Implement `pb.ProviderServer` (embed `pb.UnimplementedProviderServer`):
   - `Handshake` → `&pb.HandshakeResponse{Compatible: true, PluginVersion: "<semver>"}`
