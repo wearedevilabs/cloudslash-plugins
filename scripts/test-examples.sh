@@ -94,6 +94,42 @@ for idx, res in enumerate(resources):
     if "properties" in res and not isinstance(res["properties"], dict):
         print(f"FAIL [{name}]: resources[{idx}].properties must be an object", file=sys.stderr)
         sys.exit(1)
+    if "is_waste" in res and not isinstance(res["is_waste"], bool):
+        print(f"FAIL [{name}]: resources[{idx}].is_waste must be a boolean", file=sys.stderr)
+        sys.exit(1)
+    if "waste_reason" in res and not isinstance(res["waste_reason"], str):
+        print(f"FAIL [{name}]: resources[{idx}].waste_reason must be a string", file=sys.stderr)
+        sys.exit(1)
+    if "risk_score" in res:
+        rs = res["risk_score"]
+        if isinstance(rs, bool) or not isinstance(rs, int) or rs < 0 or rs > 100:
+            print(f"FAIL [{name}]: resources[{idx}].risk_score must be an integer 0..100", file=sys.stderr)
+            sys.exit(1)
+    if "suggested_action" in res and not isinstance(res["suggested_action"], str):
+        print(f"FAIL [{name}]: resources[{idx}].suggested_action must be a string", file=sys.stderr)
+        sys.exit(1)
+    if "projected_savings_usd" in res:
+        ps = res["projected_savings_usd"]
+        if isinstance(ps, bool) or not isinstance(ps, (int, float)) or ps < 0:
+            print(f"FAIL [{name}]: resources[{idx}].projected_savings_usd must be a non-negative number", file=sys.stderr)
+            sys.exit(1)
+
+findings = data.get("findings")
+if findings is not None:
+    if not isinstance(findings, list):
+        print(f"FAIL [{name}]: 'findings' must be a list", file=sys.stderr)
+        sys.exit(1)
+    for idx, f in enumerate(findings):
+        if not isinstance(f, dict) or (not f.get("resource_id") and not f.get("crn")):
+            print(f"FAIL [{name}]: findings[{idx}] must specify resource_id or crn", file=sys.stderr)
+            sys.exit(1)
+
+waste_count = sum(1 for r in resources if r.get("is_waste") is True) + sum(
+    1 for f in (findings or []) if f.get("is_waste") is True
+)
+if name in ("saas-seats-csv", "idle-gpus", "stale-files") and waste_count == 0:
+    print(f"FAIL [{name}]: expected at least one waste finding", file=sys.stderr)
+    sys.exit(1)
 
 # Basic manifest sanity check using stdlib only (no PyYAML required).
 with open(manifest_path, "r", encoding="utf-8") as fh:
@@ -103,7 +139,7 @@ for field in ("name:", "version:", "description:", "provider:", "capabilities:")
         print(f"FAIL [{name}]: manifest.yaml missing '{field}'", file=sys.stderr)
         sys.exit(1)
 
-print(f"PASS [{name}]: provider={data['provider']} account={data['account']} resources={len(resources)}")
+print(f"PASS [{name}]: provider={data['provider']} account={data['account']} resources={len(resources)} waste={waste_count}")
 PY
 }
 

@@ -9,8 +9,10 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-go@v5
         with: {go-version: stable}
-      - name: Build plugins
-        run: for d in plugins/*/; do (cd "$d" && go build ./...) || exit 1; done
+      - name: Build and test plugins
+        run: for d in plugins/*/; do (cd "$d" && go build ./... && go test ./...) || exit 1; done
+      - name: Build and test script runtime
+        run: cd runtime/script && go build ./... && go test -v ./...
       - name: Test manifest signing tool
         run: cd scripts/sign && go build ./... && go test -v ./...
       - name: Validate example script plugins

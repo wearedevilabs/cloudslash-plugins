@@ -1,0 +1,14 @@
+name: "cloudslash-plugin-cloudflare"
+version: "0.1.0"
+description: "Cloudflare read-only scanner for Zones, Workers, Pages, R2, KV, Tunnels, and Load Balancer pools"
+author: "CloudSlash Contributors"
+license: "Apache-2.0"
+provider: "cloudflare"
+entrypoint: "./cloudslash-plugin-cloudflare"
+capabilities:
+  - "discovery"
+tags:
+  - "cloudflare"
+  - "dns"
+  - "edge"
+  - "cdn"

@@ -1,0 +1,14 @@
+name: "cloudslash-plugin-vercel"
+version: "0.1.0"
+description: "Vercel read-only scanner for projects, preview deployments, domains, and team seat count"
+author: "CloudSlash Contributors"
+license: "Apache-2.0"
+provider: "vercel"
+entrypoint: "./cloudslash-plugin-vercel"
+capabilities:
+  - "discovery"
+tags:
+  - "vercel"
+  - "frontend"
+  - "serverless"
+  - "hosting"

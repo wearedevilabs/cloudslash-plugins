@@ -56,14 +56,20 @@ A script plugin lives in `plugins/cloudslash-plugin-<name>/` with `manifest.yaml
       "service": "compute",
       "region": "us-east-1",
       "cost_monthly": 0,
+      "is_waste": false,
+      "waste_reason": "",
+      "risk_score": 0,
+      "suggested_action": "",
+      "projected_savings_usd": 0,
       "tags": {"env": "prod"},
       "properties": {"status": "stopped"}
     }
-  ]
+  ],
+  "findings": []
 }
 ```
 
-Defaults when omitted: `provider` → `"script"`, `account` → `"local"`, `service` → `"resource"`, `region` → `"global"`. Every resource **must** include non-empty `id` and `type`. Duplicate canonical CRNs are deduplicated silently by the runtime. `cost_known` is set to `cost_monthly > 0`.
+Defaults when omitted: `provider` → `"script"`, `account` → `"local"`, `service` → `"resource"`, `region` → `"global"`. Every resource **must** include non-empty `id` and `type`. Duplicate canonical CRNs are deduplicated silently by the runtime. `cost_known` is set to `cost_monthly > 0`, and `pb.Node.Cost` is set to `cost_monthly`. Resources with `is_waste: true` emit a `*pb.Finding`; optional top-level `findings[]` entries resolve by `crn` or `resource_id` and override/enrich inline findings without duplicates (unknown `resource_id` or invalid `crn` fails closed).
 
 Script plugins are strictly read-only (`ApplyQuarantine` always errors, `CheckReversibility` returns `Safe: false`). See `examples/stale-files/` for a minimal example.
 

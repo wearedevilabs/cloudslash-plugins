@@ -130,29 +130,35 @@ def build_output(payload: dict[str, Any]) -> dict[str, Any]:
         name = str(runner.get("name") or runner_id)
         os_name = str(runner.get("os") or "unknown")
         labels = [str(lbl.get("name")) for lbl in runner.get("labels", []) if isinstance(lbl, dict) and lbl.get("name")]
-        resources.append(
-            {
-                "id": f"runner-{runner_id}",
-                "type": "self-hosted-runner",
-                "service": "github-actions",
-                "region": "global",
-                "cost_monthly": 0.0,
-                "tags": {
-                    "org": org,
-                    "status": status,
-                    "os": os_name,
-                },
-                "properties": {
-                    "name": name,
-                    "os": os_name,
-                    "status": status,
-                    "busy": busy,
-                    "labels": labels,
-                    "stale": status != "online",
-                    "cost_note": "self-hosted runner compute cost is billed by host provider, not GitHub",
-                },
-            }
-        )
+        is_stale = status != "online"
+        entry: dict[str, Any] = {
+            "id": f"runner-{runner_id}",
+            "type": "self-hosted-runner",
+            "service": "github-actions",
+            "region": "global",
+            "cost_monthly": 0.0,
+            "tags": {
+                "org": org,
+                "status": status,
+                "os": os_name,
+            },
+            "properties": {
+                "name": name,
+                "os": os_name,
+                "status": status,
+                "busy": busy,
+                "labels": labels,
+                "stale": is_stale,
+                "cost_note": "self-hosted runner compute cost is billed by host provider, not GitHub",
+            },
+        }
+        if is_stale:
+            entry["is_waste"] = True
+            entry["waste_reason"] = f"Self-hosted runner is {status}"
+            entry["risk_score"] = 45
+            entry["suggested_action"] = "Remove stale runner registration or inspect host health"
+            entry["projected_savings_usd"] = 0.0
+        resources.append(entry)
 
     return {"provider": "github", "account": org, "resources": resources}
 
