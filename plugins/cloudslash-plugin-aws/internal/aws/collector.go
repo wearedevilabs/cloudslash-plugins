@@ -6,7 +6,7 @@ package aws
 import (
 	"encoding/json"
 
-	pb "github.com/DrSkyle/cloudslash-plugin-sdk/shared/proto"
+	pb "github.com/wearedevilabs/cloudslash-plugin-sdk/shared/proto"
 )
 
 // EdgeType is a normalized relationship between two resources. It mirrors the

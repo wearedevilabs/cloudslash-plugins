@@ -2,7 +2,7 @@
 
 Open-source plugins and starter runtimes for [CloudSlash Core](https://github.com/wearedevilabs/CloudSlash-Core).
 
-CloudSlash Core is strictly provider-agnostic. Plugins run out of process over gRPC (built on the Apache-2.0 `github.com/DrSkyle/cloudslash-plugin-sdk` v1.0.0) so you can connect any cloud, cluster, database, or internal platform without touching Core.
+CloudSlash Core is strictly provider-agnostic. Plugins run out of process over gRPC (built on the Apache-2.0 `github.com/wearedevilabs/cloudslash-plugin-sdk` v1.0.0) so you can connect any cloud, cluster, database, or internal platform without touching Core.
 
 ## Write a Plugin in 5 Minutes
 

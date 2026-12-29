@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/DrSkyle/cloudslash-plugin-sdk/shared/crn"
-	pb "github.com/DrSkyle/cloudslash-plugin-sdk/shared/proto"
+	"github.com/wearedevilabs/cloudslash-plugin-sdk/shared/crn"
+	pb "github.com/wearedevilabs/cloudslash-plugin-sdk/shared/proto"
 )
 
 func TestCloudflareScanPaginationFindingsAndReadOnly(t *testing.T) {
