@@ -99,6 +99,11 @@ def build_output(payload: dict[str, Any], min_util_pct: float, hourly_cost: floa
                 "service": "nvidia-smi",
                 "region": "local",
                 "cost_monthly": monthly_cost,
+                "is_waste": True,
+                "waste_reason": f"GPU utilization {util_pct}% is below threshold {min_util_pct}%",
+                "risk_score": 75,
+                "suggested_action": "Stop or downsize idle GPU allocation",
+                "projected_savings_usd": monthly_cost,
                 "tags": {
                     "host": host,
                     "model": gpu_name,

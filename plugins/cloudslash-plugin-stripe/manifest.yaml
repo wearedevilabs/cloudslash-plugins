@@ -1,0 +1,14 @@
+name: "cloudslash-plugin-stripe"
+version: "0.1.0"
+description: "Stripe read-only payment processing fee aggregator (zero customer PII)"
+author: "CloudSlash Contributors"
+license: "Apache-2.0"
+provider: "stripe"
+entrypoint: "./cloudslash-plugin-stripe"
+capabilities:
+  - "discovery"
+tags:
+  - "stripe"
+  - "payments"
+  - "finops"
+  - "fees"

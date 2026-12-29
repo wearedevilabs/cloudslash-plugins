@@ -92,6 +92,11 @@ def scan_csv(csv_path: str, inactive_days: int, as_of: datetime.date, account: s
             if department:
                 tags["department"] = department
 
+            if days_inactive is None:
+                waste_reason = "Active seat has no recorded activity date"
+            else:
+                waste_reason = f"Active seat inactive for {days_inactive} days (threshold: {inactive_days})"
+
             resources.append(
                 {
                     "id": f"{safe_vendor}/{safe_user}",
@@ -99,6 +104,11 @@ def scan_csv(csv_path: str, inactive_days: int, as_of: datetime.date, account: s
                     "service": safe_vendor,
                     "region": "global",
                     "cost_monthly": monthly_cost,
+                    "is_waste": True,
+                    "waste_reason": waste_reason,
+                    "risk_score": 70,
+                    "suggested_action": "Reclaim or downgrade inactive license",
+                    "projected_savings_usd": monthly_cost,
                     "tags": tags,
                     "properties": {
                         "vendor": vendor,
