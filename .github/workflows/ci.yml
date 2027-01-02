@@ -5,6 +5,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-go@v5
         with: {go-version: stable}
-      - run: for d in plugins/*/; do (cd $d && go build ./... ) || exit 1; done
+      - name: Build plugins
+        run: for d in plugins/*/; do (cd "$d" && go build ./...) || exit 1; done
+      - name: Test manifest signing tool
+        run: cd scripts/sign && go build ./... && go test -v ./...
+      - name: Validate example script plugins
+        run: ./scripts/test-examples.sh
+      - name: Validate changed plugins with cs CLI (when available)
+        run: |
+          if ! command -v cs >/dev/null 2>&1; then
+            echo "::notice::'cs' CLI is not installed on this runner; skipping 'cs plugin validate' check."
+            exit 0
+          fi
+          base_ref="${{ github.event.pull_request.base.sha || github.event.before }}"
+          if [ -z "$base_ref" ] || [ "$base_ref" = "0000000000000000000000000000000000000000" ]; then
+            changed_dirs=$(ls -d plugins/*/ 2>/dev/null || true)
+          else
+            changed_dirs=$(git diff --name-only "$base_ref"...HEAD -- 'plugins/' | cut -d/ -f1-2 | sort -u || true)
+          fi
+          for d in $changed_dirs; do
+            [ -d "$d" ] || continue
+            echo "Validating $d with cs plugin validate..."
+            cs plugin validate "$d"
+          done

@@ -1,0 +1,37 @@
+{
+  "_fixture_note": "Synthetic test fixture for offline CI and demos. Contains no real Anthropic organization, workspace, or billing data. Amounts follow Anthropic's decimal-string cents format.",
+  "organization_id": "wrk_org_example_000000",
+  "lookback_days": 30,
+  "data": [
+    {
+      "starting_at": "2026-11-01T00:00:00Z",
+      "ending_at": "2026-12-01T00:00:00Z",
+      "results": [
+        {
+          "currency": "USD",
+          "amount": "54210.50",
+          "workspace_id": "wrkspc_example_prod",
+          "model": "claude-sonnet-4-5",
+          "description": "Claude Sonnet 4.5 Usage - Input & Output Tokens",
+          "cost_type": "tokens"
+        },
+        {
+          "currency": "USD",
+          "amount": "12900.00",
+          "workspace_id": "wrkspc_example_evals",
+          "model": "claude-haiku-4-5",
+          "description": "Claude Haiku 4.5 Usage - Input Tokens",
+          "cost_type": "tokens"
+        },
+        {
+          "currency": "USD",
+          "amount": null,
+          "workspace_id": "wrkspc_example_sandbox",
+          "model": "experimental-unpriced",
+          "description": "Pending billing adjustment",
+          "cost_type": "other"
+        }
+      ]
+    }
+  ]
+}

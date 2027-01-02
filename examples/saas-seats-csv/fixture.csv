@@ -1,0 +1,8 @@
+# Synthetic test fixture for offline CI and demos. Contains no real users, emails, or vendor billing data.
+vendor,email,seat_type,status,department,last_active_at,monthly_cost
+figma,alex.example@company.invalid,full-design,active,product,2026-08-14,45.00
+figma,jamie.example@company.invalid,full-design,active,product,2026-11-28,45.00
+slack,taylor.example@company.invalid,business-plus,active,marketing,2026-09-01,15.00
+linear,morgan.example@company.invalid,standard,active,engineering,,16.00
+notion,casey.example@company.invalid,enterprise,active,operations,2026-07-10,
+zoom,riley.example@company.invalid,pro,deactivated,sales,2026-05-01,15.99

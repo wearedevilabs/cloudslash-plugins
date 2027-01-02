@@ -6,12 +6,14 @@ on:
     paths:
       - 'plugins/**'
       - 'scripts/build-and-catalog.sh'
+      - 'scripts/sign/**'
     tags:
       - 'v*'
   workflow_dispatch:
 
 permissions:
   contents: write
+  id-token: write
 
 jobs:
   release-plugins:
@@ -32,6 +34,58 @@ jobs:
           chmod +x scripts/build-and-catalog.sh
           ./scripts/build-and-catalog.sh
 
+      - name: Sign plugin manifests (Ed25519)
+        env:
+          PLUGIN_SIGNING_KEY: ${{ secrets.PLUGIN_SIGNING_KEY }}
+        run: |
+          if [ -z "${PLUGIN_SIGNING_KEY:-}" ]; then
+            echo "::warning::PLUGIN_SIGNING_KEY secret is not configured; skipping Ed25519 manifest signing. See SIGNING.md."
+            exit 0
+          fi
+
+          signer="$(mktemp)"
+          trap 'rm -f "$signer"' EXIT
+          (cd scripts/sign && go build -o "$signer" .)
+
+          for dir in plugins/*/; do
+            [ -d "$dir" ] || continue
+            name="$(basename "$dir")"
+            if [ -f "$dir/plugin.json" ]; then
+              out_manifest="dist/${name}.plugin.json"
+              cp "$dir/plugin.json" "$out_manifest"
+              "$signer" -manifest "$out_manifest" -registry registry.json -plugin-name "$name"
+            elif [ -f "$dir/manifest.yaml" ]; then
+              out_manifest="dist/${name}.manifest.yaml"
+              cp "$dir/manifest.yaml" "$out_manifest"
+              "$signer" -manifest "$out_manifest" -registry registry.json -plugin-name "$name"
+            fi
+          done
+
+          cp registry.json dist/registry.json
+          rm -f dist/checksums.txt
+          tmp_sums="$(mktemp)"
+          (cd dist && sha256sum * > "$tmp_sums")
+          mv "$tmp_sums" dist/checksums.txt
+
+      - name: Install Cosign for keyless artifact signing
+        uses: sigstore/cosign-installer@v3
+        continue-on-error: true
+
+      - name: Sign release artifacts with Cosign (keyless OIDC)
+        continue-on-error: true
+        run: |
+          if ! command -v cosign >/dev/null 2>&1; then
+            echo "::warning::cosign is unavailable; skipping keyless artifact signing."
+            exit 0
+          fi
+          for f in dist/*; do
+            [ -f "$f" ] || continue
+            case "$f" in
+              *.sigstore.json|*.sig|*.pem|dist/registry.json|dist/checksums.txt) continue ;;
+            esac
+            cosign sign-blob --yes --bundle "${f}.sigstore.json" "$f"
+          done
+
       - name: Publish binaries and checksums to GitHub Releases
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -42,7 +96,7 @@ jobs:
           else
             gh release create "$TAG" dist/* \
               --title "CloudSlash Plugins ($TAG)" \
-              --notes "Automated multi-platform builds and SHA-256 checksums for all plugins in \`plugins/\`."
+              --notes "Automated multi-platform builds and SHA-256 checksums for all plugins in \`plugins/\`. See SIGNING.md for signature verification."
           fi
 
       - name: Commit updated registry.json catalog

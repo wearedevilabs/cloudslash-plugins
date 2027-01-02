@@ -1,0 +1,54 @@
+{
+  "_fixture_note": "Synthetic test fixture for offline CI and demos. Contains no real OpenAI organization, project, or billing data.",
+  "organization_id": "org-example-000000",
+  "lookback_days": 30,
+  "data": [
+    {
+      "object": "bucket",
+      "start_time": 1762041600,
+      "end_time": 1764633600,
+      "results": [
+        {
+          "object": "organization.costs.result",
+          "amount": {
+            "value": 412.5,
+            "currency": "usd"
+          },
+          "line_item": "gpt-4.1, input tokens",
+          "project_id": "proj_example_prod",
+          "organization_id": "org-example-000000"
+        },
+        {
+          "object": "organization.costs.result",
+          "amount": {
+            "value": 188.25,
+            "currency": "usd"
+          },
+          "line_item": "gpt-4.1, output tokens",
+          "project_id": "proj_example_prod",
+          "organization_id": "org-example-000000"
+        },
+        {
+          "object": "organization.costs.result",
+          "amount": {
+            "value": 64.0,
+            "currency": "usd"
+          },
+          "line_item": "gpt-4o-mini, input tokens",
+          "project_id": "proj_example_staging",
+          "organization_id": "org-example-000000"
+        },
+        {
+          "object": "organization.costs.result",
+          "amount": {
+            "value": null,
+            "currency": "usd"
+          },
+          "line_item": "unpriced-preview-model",
+          "project_id": "proj_example_sandbox",
+          "organization_id": "org-example-000000"
+        }
+      ]
+    }
+  ]
+}

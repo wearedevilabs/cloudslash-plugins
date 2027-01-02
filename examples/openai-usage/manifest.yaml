@@ -1,0 +1,29 @@
+name: "cloudslash-plugin-openai-usage"
+version: "0.1.0"
+description: "Scans OpenAI organization costs API and emits spend per project and line item"
+author: "CloudSlash Contributors"
+license: "Apache-2.0"
+provider: "openai"
+capabilities:
+  - "discovery"
+settings:
+  - key: "openai_admin_key"
+    description: "OpenAI Admin API key with api.usage.read scope"
+    env: "CLOUDSLASH_OPENAI_ADMIN_KEY"
+    required: true
+  - key: "openai_org_id"
+    description: "Optional OpenAI organization ID header (org-...)"
+    env: "CLOUDSLASH_OPENAI_ORG_ID"
+    required: false
+  - key: "lookback_days"
+    description: "Number of days to query from the costs API (default: 30)"
+    env: "CLOUDSLASH_LOOKBACK_DAYS"
+    required: false
+  - key: "openai_base_url"
+    description: "Optional API base URL override (default: https://api.openai.com)"
+    env: "CLOUDSLASH_OPENAI_BASE_URL"
+    required: false
+  - key: "fixture_path"
+    description: "Optional path to a local JSON fixture for offline testing"
+    env: "CLOUDSLASH_FIXTURE_PATH"
+    required: false
